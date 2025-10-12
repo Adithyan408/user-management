@@ -1,0 +1,139 @@
+<head>
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: linear-gradient(135deg, #ffffff, #abd4f4);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+
+    .signup-container {
+      background: #fff;
+      padding: 40px 35px;
+      border-radius: 15px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+      width: 350px;
+      text-align: center;
+    }
+
+    .signup-container h2 {
+      margin-bottom: 25px;
+      color: #022e51;
+    }
+
+    .signup-container input {
+      width: 80%; /* narrower width so it can be centered */
+      padding: 12px;
+      margin: 10px auto;
+      margin-top: 30px;
+      display: block; /* ensures margin auto works */
+      border: 1px solid #ccc;
+      border-radius: 8px;
+      font-size: 15px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    .signup-container input:focus {
+      border-color: #022e51;
+      box-shadow: 0 0 5px #022e51;
+    }
+
+    .signup-container button {
+      background: #022e51;
+      color: white;
+      border: none;
+      padding: 12px;
+      width: 100%;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 10px;
+      transition: background 0.3s ease;
+    }
+
+    .signup-container button:hover {
+      background: #74b9ff;
+    }
+
+    .signup-container p {
+      margin-top: 15px;
+      font-size: 14px;
+      color: #555;
+    }
+
+    .signup-container a {
+      color: #022e51;
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .signup-container a:hover {
+      text-decoration: underline;
+    }
+
+    #message,
+    #errors {
+      color: red;
+    }
+  </style>
+</head>
+<body>
+  <div class="signup-container">
+    <h2>Create Account</h2>
+
+    <form action="/register" method="POST">
+      <input id="username" type="text" name="username" placeholder="Username" />
+      <input id="email" type="text" name="email" placeholder="Email" />
+      <input
+        id="password"
+        type="password"
+        name="password"
+        placeholder="Password"
+      />
+      <input
+        id="confirmPassword"
+        type="password"
+        name="confirmPassword"
+        placeholder="Confirm Password"
+      />
+      <p id="message"></p>
+      <p id="errors"><%= errors %></p>
+      <button type="submit">Sign Up</button>
+    </form>
+    <p>Already have an account? <a href="/login">Login</a></p>
+  </div>
+</body>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    document.querySelector("form").addEventListener("submit", formValidate);
+  });
+
+  function formValidate(e) {
+    e.preventDefault();
+    let username = document.getElementById("username").value;
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let confirmPassword = document.getElementById("confirmPassword").value;
+
+    if (
+      email == "" ||
+      username == "" ||
+      password == "" ||
+      confirmPassword == ""
+    ) {
+      document.getElementById("message").innerText = "All fields Required";
+      return false;
+    } else if (password !== confirmPassword) {
+      document.getElementById("message").innerText = "Passwords Not matching";
+      return false;
+    }
+
+    e.target.submit();
+    return true;
+  }
+</script>

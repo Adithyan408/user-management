@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login Page</title>
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #74b9ff, #0984e3);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      .login-container {
+        background: #fff;
+        padding: 40px 35px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+        width: 350px;
+        text-align: center;
+      }
+
+      .login-container h2 {
+        margin-bottom: 25px;
+        color: #0984e3;
+      }
+
+      .login-container input {
+        width: 100%;
+        padding: 12px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 8px;
+        font-size: 15px;
+        outline: none;
+        transition: all 0.3s ease;
+      }
+
+      .login-container input:focus {
+        border-color: #0984e3;
+        box-shadow: 0 0 5px rgba(9, 132, 227, 0.3);
+      }
+
+      .login-container button {
+        background: #0984e3;
+        color: white;
+        border: none;
+        padding: 12px;
+        width: 100%;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+        transition: background 0.3s ease;
+      }
+
+      .login-container button:hover {
+        background: #74b9ff;
+      }
+
+      .login-container p {
+        margin-top: 15px;
+        font-size: 14px;
+        color: #555;
+      }
+
+      .login-container a {
+        color: #0984e3;
+        text-decoration: none;
+        font-weight: 500;
+      }
+
+      .login-container a:hover {
+        text-decoration: underline;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="login-container">
+      <h2>Admin - Login</h2>
+      <form action="/user/login" method="POST">
+        <input type="email" name="email" placeholder="Email" />
+        <input type="password" name="password" placeholder="Password" />
+        <button type="submit">Login</button>
+      </form>
+      <p>Don't have an account? <a href="/user/register">Sign Up</a></p>
+    </div>
+  </body>
+</html>
