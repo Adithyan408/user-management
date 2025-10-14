@@ -1,59 +1,167 @@
-<div
-  class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom"
->
-  <h1 class="h2">Add User</h1>
-  <div class="btn-toolbar mb-2 mb-md-0"></div>
-</div>
-<div class="col py-3">
-  <div class="row">
-    <div class="col">
+
+    <style>
+      body {
+        font-family: "Poppins", sans-serif;
+        background: linear-gradient(135deg, #f3f4f7, #e9eff5);
+        margin: 0;
+        padding: 0;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 600px;
+        margin: 60px auto;
+        background: white;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        padding: 40px 50px;
+      }
+
+      h1 {
+        font-size: 28px;
+        font-weight: 600;
+        color: #333;
+        text-align: center;
+        margin-bottom: 10px;
+      }
+
+      .breadcrumb {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 5px;
+        padding: 0;
+        margin: 10px 0 30px;
+        font-size: 14px;
+      }
+
+      .breadcrumb a {
+        text-decoration: none;
+        color: #007bff;
+      }
+
+      .breadcrumb-item.active {
+        color: #6c757d;
+      }
+
+      .form-group {
+        margin-bottom: 20px;
+      }
+
+      label {
+        font-weight: 500;
+        color: #444;
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .form-control {
+        width: 100%;
+        padding: 10px 12px;
+        font-size: 15px;
+        border: 1px solid #ccc;
+        border-radius: 6px;
+        outline: none;
+        transition: 0.2s;
+      }
+
+      .form-control:focus {
+        border-color: #007bff;
+        box-shadow: 0 0 4px rgba(0, 123, 255, 0.3);
+      }
+
+      .btn-primary {
+        background-color: #007bff;
+        color: white;
+        border: none;
+        padding: 10px 16px;
+        font-size: 16px;
+        border-radius: 6px;
+        cursor: pointer;
+        transition: background 0.3s ease;
+        width: 100%;
+      }
+
+      .btn-primary:hover {
+        background-color: #0056b3;
+      }
+
+      .border-bottom {
+        border-bottom: 2px solid #007bff !important;
+        padding-bottom: 10px;
+        margin-bottom: 30px;
+        text-align: center;
+      }
+
+      @media (max-width: 600px) {
+        .container {
+          padding: 25px 30px;
+          margin: 30px auto;
+        }
+
+        h1 {
+          font-size: 24px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="border-bottom">
+        <h1>Add User</h1>
+      </div>
+
       <nav aria-label="breadcrumb">
         <ol class="breadcrumb">
-          <li class="breadcrumb-item">
-            <a href="/admin/dashboard">Dashboard</a>
-          </li>
+          <li class="breadcrumb-item"><a href="/admin/dashboard">Dashboard</a></li><br>
           <li class="breadcrumb-item active">New User</li>
         </ol>
       </nav>
+      <form action="add" method="POST">
+        <div class="form-group mb-4">
+          <label for="username">Username</label>
+          <input
+            type="text"
+            class="form-control"
+            id="username"
+            name="username"
+            placeholder="Enter Username"
+            required
+          />
+        </div>
+
+        <div class="form-group mb-4">
+          <label for="email">Email</label>
+          <input
+            type="email"
+            class="form-control"
+            id="email"
+            name="email"
+            placeholder="Enter Email"
+            required
+          />
+        </div>
+
+        <div class="form-group mb-4">
+          <label for="password">Password</label>
+          <input
+            type="password"
+            class="form-control"
+            id="password"
+            name="password"
+            placeholder="Enter Password"
+            required
+          />
+        </div>
+
+        <!-- Uncomment for error message -->
+        <!-- <div class="alert alert-danger">Error message here</div> -->
+
+        <div class="form-group mb-4">
+          <button type="submit" class="btn-primary">Add User</button>
+        </div>
+      </form>
     </div>
-  </div>
-</div>
-<form action="add" method="post">
-  <div class="form-group mb-4">
-    <label for="username">Username</label>
-    <input
-      type="text"
-      class="form-control"
-      id="username"
-      name="username"
-      placeholder="Enter Username"
-      required
-    />
-  </div>
-  <div class="form-group mb-4">
-    <label for="email">Email</label>
-    <input
-      type="email"
-      class="form-control"
-      id="email"
-      name="email"
-      placeholder="Enter Email"
-      required
-    />
-  </div>
-  <div class="form-group mb-4">
-    <label for="password">Password</label>
-    <input
-      type="password"
-      class="form-control"
-      id="password"
-      name="password"
-      placeholder="Enter Password"
-      required
-    />
-  </div>
-  <!-- <% if (typeof msg !=='undefined' ) { %><div class="alert alert-danger"><%= msg %></div><% } %> -->
-  <div class="form-group mb-4">
-    <button type="submit" class="btn btn-primary">Add User</button>
-  </div>
-</form>
+  </body>
+

@@ -1,0 +1,182 @@
+
+
+  <style>
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #f5f6fa;
+      margin: 0;
+      padding: 0;
+      color: #2d3436;
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 40px auto;
+      background: #fff;
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      padding: 30px 40px;
+    }
+
+    h1.h2 {
+      font-size: 28px;
+      color: #0984e3;
+      margin: 0;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #dfe6e9;
+      padding-bottom: 15px;
+      margin-bottom: 25px;
+    }
+
+    .breadcrumb {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      gap: 5px;
+      font-size: 14px;
+    }
+
+    .breadcrumb li {
+      color: #636e72;
+    }
+
+    .breadcrumb a {
+      color: #0984e3;
+      text-decoration: none;
+    }
+
+    .breadcrumb a:hover {
+      text-decoration: underline;
+    }
+
+    .fw-lighter {
+      font-weight: 400;
+      color: #636e72;
+    }
+
+    .list-group {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 1px 5px rgba(0, 0, 0, 0.05);
+    }
+
+    .list-group-item {
+      background: #fff;
+      padding: 15px 20px;
+      border-bottom: 1px solid #dfe6e9;
+      display: flex;
+      align-items: center;
+    }
+
+    .list-group-item:last-child {
+      border-bottom: none;
+    }
+
+    .list-group-item b {
+      color: #2d3436;
+    }
+
+    .list-group-item .col {
+      flex: 1;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 8px 15px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn-warning {
+      background: #fdcb6e;
+      color: #2d3436;
+      border: none;
+    }
+
+    .btn-warning:hover {
+      background: #fab13e;
+    }
+
+    .btn-danger {
+      background: #d63031;
+      color: #fff;
+      border: none;
+    }
+
+    .btn-danger:hover {
+      background: #b71c1c;
+    }
+
+    .mt-3 {
+      margin-top: 25px;
+    }
+
+    .border-bottom {
+      border-bottom: 2px solid #dfe6e9;
+    }
+
+    .text-end {
+      text-align: right;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container">
+    <div class="header border-bottom">
+      <h1 class="h2"><%= user.username %></h1>
+    </div>
+
+    <div class="row">
+      <div>
+        <nav aria-label="breadcrumb">
+          <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="/admin/dashboard">Dashboard</a></li>
+            <li class="breadcrumb-item active"><%= user.username %></li>
+          </ol>
+        </nav>
+      </div>
+      <div class="text-end fw-lighter">
+        <b>UserId:</b> <%= user._id %>
+      </div>
+    </div>
+
+    <ul class="list-group">
+      <li class="list-group-item">
+        <div class="col" style="max-width: 140px"><b>Username:</b></div>
+        <div class="col"><%= user.username %></div>
+      </li>
+
+      <li class="list-group-item">
+        <div class="col" style="max-width: 140px"><b>Email:</b></div>
+        <div class="col"><%= user.email %></div>
+      </li>
+
+      <li class="list-group-item">
+        <div class="col" style="max-width: 140px"><b>Password:</b></div>
+        <div class="col"><%= user.password %></div>
+      </li>
+    </ul>
+
+    <div class="mt-3">
+      <a href="/admin/edit/<%= user._id %>" class="btn btn-warning btn-sm">Edit</a>
+      <form action="/admin/edit/<%= user._id %>?_method=DELETE" method="POST" class="d-inline">
+        <button type="submit" class="btn btn-danger btn-sm">Delete</button>
+      </form>
+    </div>
+  </div>
+</body>
+

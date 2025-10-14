@@ -1,9 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Login Page</title>
+
     <style>
       body {
         font-family: "Poppins", sans-serif;
@@ -77,17 +72,35 @@
       .login-container a:hover {
         text-decoration: underline;
       }
+      #message{
+        color: red;
+      }
     </style>
   </head>
   <body>
     <div class="login-container">
       <h2>Admin - Login</h2>
-      <form action="/user/login" method="POST">
-        <input type="email" name="email" placeholder="Email" />
-        <input type="password" name="password" placeholder="Password" />
+      <form action="/admin/login" method="post" onsubmit="return validate()">
+        <input id="username" type="email" name="email" placeholder="Email" />
+        <input id="password" type="password" name="password" placeholder="Password" />
+        <p id="message"> <%= message%> </p>
         <button type="submit">Login</button>
       </form>
-      <p>Don't have an account? <a href="/user/register">Sign Up</a></p>
+      
     </div>
   </body>
-</html>
+
+<script>
+  function validate(){
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+    if(!username || !password) {
+      document.getElementById('message').innerText = "All Fields are Required !";
+      return false;
+
+    }
+    
+    return true;
+  }
+</script>

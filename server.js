@@ -6,7 +6,8 @@ import { fileURLToPath } from "url";
 import { connectDB } from "./db/connectDB.js";
 import session from "express-session";
 import nocache from "nocache";
-import { configDotenv } from "dotenv";
+import dotenv from "dotenv";
+dotenv.config();
 
 
 const app = express();
@@ -31,7 +32,9 @@ app.set("views", path.join(__dirname, "views"));
 app.set("view engine", "ejs");
 app.use(express.static("public"));
 
-
+app.use((req, res) => {
+  res.status(404).send("404")
+})
 
 connectDB();
 app.listen(5050, () => {
