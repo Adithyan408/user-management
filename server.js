@@ -7,6 +7,9 @@ import { connectDB } from "./db/connectDB.js";
 import session from "express-session";
 import nocache from "nocache";
 import dotenv from "dotenv";
+import methodOverride from "method-override";
+
+
 dotenv.config();
 
 
@@ -24,6 +27,7 @@ app.use(session({
 
 app.use(express.urlencoded({ extended: true }));
 app.use(express.json());
+app.use(methodOverride('_method'));
 
 app.use("/", userRouter);
 app.use("/admin", AdminRouter);

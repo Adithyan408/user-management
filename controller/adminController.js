@@ -13,8 +13,6 @@ export const loadLogin = async (req, res) => {
 export const adminLogin = async (req, res) => {
     try {
         const {email, password} = req.body;
-        // const admin = process.env.ADMIN_EMAIL;
-        // const password = process.env.ADMIN_PASSWORD;
         const admin = process.env.ADMIN_EMAIL;
         if (email != process.env.ADMIN_EMAIL) {
             return res.render('admin/login', { message: "Invalid Credentials", layout: false });
@@ -118,6 +116,36 @@ export const deleteUser = async(req, res) => {
     res.redirect('/admin/dashboard');
     } catch(error){
         console.error(error);
+    }
+}
+
+export const  searchUser = async (req, res) => {
+    try {
+        const search = req.query.search?.trim() || "";
+        if(!search) {
+            return res.render("search", {user: []});
+        }
+        const searchNoSpecialChar = search.replace(/[^a-zA-Z0-9]/g, "");
+        const users = await User.find({ $or: [{username: {$regex: new RegExp(searchNoSpecialChar,"i")}}, {email: {$regex: search, $options: "i"}}]});
+        res.render("search", {user: users});
+    } catch (error) {
+        console.error(error);
+      res.render("search", {user: []});
+    }
+}
+
+export const blockUser = async (req, res) => {
+    try {
+        let block = await User.findById(req.params.id);
+        if(block.blocked){
+            await User.findByIdAndUpdate(req.params.id, {blocked: false});
+        } else {
+            await User.findByIdAndUpdate(req.params.id, {blocked: true})
+        }
+        res.redirect('/admin/dashboard');
+    } catch (error) {
+        console.error(error);
+        res.redirect("/admin/dashboard");
     }
 }
 
