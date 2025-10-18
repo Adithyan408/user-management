@@ -14,6 +14,7 @@ const userSchema = new mongoose.Schema({
     required: true,
   },
   blocked: { type: Boolean, default: false },
+  time : { type : Date, default: Date.now },
 });
 
 export const User = mongoose.model("User", userSchema);

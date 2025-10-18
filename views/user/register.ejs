@@ -121,15 +121,27 @@
     let confirmPassword = document.getElementById("confirmPassword").value;
 
     if (
-      email == "" ||
-      username == "" ||
-      password == "" ||
-      confirmPassword == ""
+      !email  ||
+      !username ||
+      !password ||
+      !confirmPassword 
     ) {
       document.getElementById("message").innerText = "All fields Required";
       return false;
     } else if (password !== confirmPassword) {
       document.getElementById("message").innerText = "Passwords Not matching";
+      return false;
+    }
+    if(!(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/).test(email)){
+      document.getElementById("message").innerText = "Enter Valid Email";
+      return false;
+    }
+    if(!(/^[a-zA-Z]+$/).test(username) || username.length < 4){
+      document.getElementById("message").innerText = "User name should contain atleast 4 charaters and No special symbols";
+      return false;
+    }
+    if(password.length < 4){
+      document.getElementById("message").innerText = "Password Contain atleast 4 Characters";
       return false;
     }
 

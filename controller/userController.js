@@ -48,7 +48,7 @@ export const login = async (req, res) => {
     if (!user)
       return res.render("user/login", {
         errors: "User Does not Exist",
-        signup:null,
+        signup: null,
         layout: false,
       });
 
@@ -58,6 +58,7 @@ export const login = async (req, res) => {
       return res.render("user/login", {
         errors: "Wrong password",
         layout: false,
+        signup: null
       });
 
     req.session.user = {
@@ -73,7 +74,6 @@ export const login = async (req, res) => {
   }
 };
 export const loadRegister = (req, res) => {
-  console.log("Loading");
   res.render("user/register", { errors: null, signup:null });
 };
 

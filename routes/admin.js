@@ -5,6 +5,7 @@ const router = express.Router();
 
 router.get("/login", isLogin ,loadLogin);
 router.get('/dashboard', checkSession, loadDash);
+router.get('/', checkSession, loadDash);
 router.get('/logout', checkSession, adminLogout)
 router.get('/add', addUser);
 router.get('/users', searchUser);

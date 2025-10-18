@@ -8,6 +8,7 @@ import session from "express-session";
 import nocache from "nocache";
 import dotenv from "dotenv";
 import methodOverride from "method-override";
+import MongoStore from "connect-mongo";
 
 
 dotenv.config();
@@ -22,7 +23,12 @@ app.use(session({
   secret : "strong_key",
   resave : false,
   saveUninitialized :true,
-  cookie:{maxAge: 600000}
+  cookie:{maxAge: 600000},
+  store:  MongoStore.create({
+        mongoUrl: 'mongodb://localhost:27017/userAuth', 
+        ttl: 14 * 24 * 60 * 60,
+        autoRemove: 'native' 
+    })
 }))
 
 app.use(express.urlencoded({ extended: true }));
@@ -37,7 +43,7 @@ app.set("view engine", "ejs");
 app.use(express.static("public"));
 
 app.use((req, res) => {
-  res.status(404).send("404")
+  res.status(404).render("404")
 })
 
 connectDB();
